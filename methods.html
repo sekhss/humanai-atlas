@@ -32,6 +32,7 @@ table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:14.5px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:600 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 td.n{font-family:var(--mono);white-space:nowrap}
+.used{background:var(--soft);padding:2px 6px;border-radius:5px}
 code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-radius:5px}
 .foot{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font:400 12px/1.6 var(--mono);color:var(--muted)}
 @media (max-width:560px){h1{font-size:32px}}
@@ -54,11 +55,21 @@ code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-rad
 <li><b>Generative-AI era:</b> generative AI, large language model, ChatGPT, chatbot, AI companion, copilot.</li>
 </ul>
 <p>The <b>human-side terms</b> were: attention, memory, critical thinking, learning, creativity, skill, expertise, trust, empathy, loneliness, wellbeing, autonomy and deskilling.</p>
-<p>Each search was <b>one AI term AND one human-side term</b>, both as exact phrases, for example <code>"chatbot" AND "loneliness"</code>. The 19 AI terms and 13 human-side terms give 247 searches in all, and a work is in the atlas only if one of them returned it. Each search kept up to 400 results (see section 2). Duplicates were removed, matching on DOI first.</p>
+<p>Each search was <b>one AI term AND one human-side term</b>, both as exact phrases, for example <code>"chatbot" AND "loneliness"</code>. The 19 AI terms and 13 human-side terms give 247 searches in all, and a work is in the atlas only if one of them returned it. Each search kept up to 400 results (see section 3). Duplicates were removed, matching on DOI first.</p>
 <p>That gives <b>57,741 works</b>: 47,209 peer-reviewed and 10,532 preprints. An era is set by the <b>publication year</b>, not by the technology a paper discusses.</p>
-<p>This is a broad net, not a complete census. Studies that use different words, work in other fields, or are not in OpenAlex will be missing, and the search terms are in English. The next section says what that does to the map.</p>
+<p>This is a broad net, not a complete census. Studies that use different words, work in other fields, or are not in OpenAlex will be missing, and the search terms are in English. Section 2 describes a later, separate widening pass; section 3 says what the original search's cap does to the map.</p>
 
-<h2>2. What the search may have missed, and how it may bias the groups</h2>
+<h2>2. Widening the search for general AI literature</h2>
+<p>The search above always paired an AI term with a human-side word, so a work with no human angle at all &mdash; a robotics paper, a model benchmark &mdash; was missing even if it was squarely about AI. A later pass, staged separately from the numbers above and not yet merged into the counts on this page, widens the net: it searches 29 AI terms, mostly <b>on their own</b>, with no human-side word required and no cap, taking every match OpenAlex returns.</p>
+<p>Two of those terms &mdash; <b>"algorithmic"</b> and <b>"robot"</b> &mdash; are too generic to take alone: on their own they return 7,424,493 and 1,073,385 matches, mostly unrelated engineering and computing work with nothing to do with AI or people. For those two only, the search instead requires a broad human-side word in the same title or abstract (human, humans, people, person, patient, patients, user, users, worker, workers, employee, employees, student, students, child, children, adolescent, adolescents, adult, adults, participant, participants, clinician, clinicians, teacher, teachers, customer, customers, consumer, consumers, citizen, citizens, public, society, social, team), the same way the original search always paired an AI term with a human-side word. This cut algorithmic from 7,424,493 to 2,003,161 matches, and robot from 1,073,385 to 424,012.</p>
+<p>The rule throughout: <b>search everything plainly AI-related in full; pair anything only tangentially AI-related with a human-side word.</b> The table shows every term this pass covers, the count each way, and (bold, shaded) which one was actually used. A work with no studied human effect still appears in the atlas &mdash; in the <b>Topic &amp; technology</b> view only, as its own cluster, never in the Human focus view.</p>
+<table>
+<tr><th>AI term</th><th>Searched in full</th><th>Searched as a pairing</th></tr>
+<tr><td>expert system</td><td class="n"><b class="used">81,363</b></td><td class="n">&ndash;</td></tr><tr><td>decision support system</td><td class="n"><b class="used">113,193</b></td><td class="n">&ndash;</td></tr><tr><td>decision aid</td><td class="n"><b class="used">13,592</b></td><td class="n">&ndash;</td></tr><tr><td>intelligent tutoring system</td><td class="n"><b class="used">12,829</b></td><td class="n">&ndash;</td></tr><tr><td>computer-assisted instruction</td><td class="n"><b class="used">7,992</b></td><td class="n">&ndash;</td></tr><tr><td>automation bias</td><td class="n"><b class="used">2,151</b></td><td class="n">&ndash;</td></tr><tr><td>automation complacency</td><td class="n"><b class="used">154</b></td><td class="n">&ndash;</td></tr><tr><td>algorithmic recommendation</td><td class="n"><b class="used">2,546</b></td><td class="n">&ndash;</td></tr><tr><td>recommender system</td><td class="n"><b class="used">46,960</b></td><td class="n">&ndash;</td></tr><tr><td>smart assistant</td><td class="n"><b class="used">713</b></td><td class="n">&ndash;</td></tr><tr><td>social robot</td><td class="n"><b class="used">11,724</b></td><td class="n">&ndash;</td></tr><tr><td>affective computing</td><td class="n"><b class="used">8,603</b></td><td class="n">&ndash;</td></tr><tr><td>generative AI</td><td class="n"><b class="used">88,682</b></td><td class="n">&ndash;</td></tr><tr><td>large language model</td><td class="n"><b class="used">249,783</b></td><td class="n">&ndash;</td></tr><tr><td>ChatGPT</td><td class="n"><b class="used">84,820</b></td><td class="n">&ndash;</td></tr><tr><td>chatbot</td><td class="n"><b class="used">66,808</b></td><td class="n">&ndash;</td></tr><tr><td>AI companion</td><td class="n"><b class="used">1,857</b></td><td class="n">&ndash;</td></tr><tr><td>copilot</td><td class="n"><b class="used">9,383</b></td><td class="n">&ndash;</td></tr><tr><td>artificial intelligence</td><td class="n"><b class="used">1,056,829</b></td><td class="n">&ndash;</td></tr><tr><td>AI tools</td><td class="n"><b class="used">57,193</b></td><td class="n">&ndash;</td></tr><tr><td>AI assistant</td><td class="n"><b class="used">5,747</b></td><td class="n">&ndash;</td></tr><tr><td>AI-assisted</td><td class="n"><b class="used">57,826</b></td><td class="n">&ndash;</td></tr><tr><td>LLM</td><td class="n"><b class="used">253,561</b></td><td class="n">&ndash;</td></tr><tr><td>GPT</td><td class="n"><b class="used">79,528</b></td><td class="n">&ndash;</td></tr><tr><td>automation</td><td class="n"><b class="used">472,488</b></td><td class="n">&ndash;</td></tr><tr><td>robot</td><td class="n">1,073,385</td><td class="n"><b class="used">424,012</b></td></tr><tr><td>algorithmic</td><td class="n">7,424,493</td><td class="n"><b class="used">2,003,161</b></td></tr><tr><td>voice assistant</td><td class="n"><b class="used">5,608</b></td><td class="n">&ndash;</td></tr><tr><td>intelligent system</td><td class="n"><b class="used">59,486</b></td><td class="n">&ndash;</td></tr>
+</table>
+<p>This pass is still being fetched (OpenAlex's free allowance is small and the pass stays within it, so it runs over days unattended) and, once complete, still needs coding and merging before it changes any count elsewhere on this page.</p>
+
+<h2>3. What the search may have missed, and how it may bias the groups</h2>
 <p>The groups on the atlas are shaped by the words I searched for. Three things matter.</p>
 <h3>Only studies that match the search words are in</h3>
 <p>A work is here only if OpenAlex matched it to one AI term and one of the thirteen human-side words. Outcomes that are not on that list, such as productivity, performance, privacy, fairness, misinformation or job loss, are found only when a study's text also happens to contain one of the thirteen words. The AI terms had a gap too: the plain phrases "artificial intelligence", "AI tools" and "LLM" were not among them, so a study that uses only those words is missing unless it also names one of the specific terms. In an informal spot check against 17 well-known papers on AI and people that I picked by hand, 12 were in the index. Of the 5 that were missing, 3 are about productivity, which is not one of the words.</p>
@@ -68,7 +79,7 @@ code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-rad
 <p>OpenAlex ranks results by relevance, and I kept the first 400 of each search. For 226 of the 247 searches OpenAlex reported more matches than that: a typical search matched about 5,464 works (symbolic era), 5,656 (machine-learning era) or 27,580 (generative-AI era). These counts include matches outside titles and abstracts. Counting titles and abstracts only, 93 searches still had more than 400 matches. Broad pairings are cut hardest: <code>"ChatGPT" AND "learning"</code>, for example, matches about 21,408 works by title and abstract, and the search kept 400.</p>
 <p><b>What this means.</b> Read group sizes as a picture of what this search found, not as the share of research on each topic. The groups, and the studies in them, are real, but there are certainly relevant studies that are not in the atlas. I plan to widen the search (more human-side words, searches split by year to get past the 400 limit, studies cited by recent reviews, and the main human-computer interaction conferences) and to measure how many known relevant papers it finds.</p>
 
-<h2>3. How each work was coded</h2>
+<h2>4. How each work was coded</h2>
 <p>Each of the 57,741 works was read by <b>Claude Haiku 5.5</b>, an AI model, which filled in a fixed set of fields from the title and abstract. For 51,043 works the abstract was available; for 6,698 only the title was, and those codings carry lower confidence. The model was told to write "not stated" rather than guess.</p>
 <p>The fields include: what the work is about (<i>topic of the work</i>), the human capacity or outcome it concerns (<i>human focus</i>, for example "critical thinking" or "loneliness"), who was studied, the setting, the kind of AI, the study design, one sentence on what was found, and a confidence score.</p>
 
@@ -99,14 +110,14 @@ code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-rad
 <p>To design the scheme, 1,000 works were coded by hand in a working session, with direction and study design recorded for 380 of them. That sample guided the definitions. It is <b>not</b> a check of the model's coding of the full set. A reviewed sample, so that an accuracy figure can be quoted, is planned.</p>
 <p>Studies are flagged <b>"needs checking"</b> when the model's confidence is below 0.6, only the title was available, or the direction is not stated: 3,051 of the 11,007 effect studies.</p>
 
-<h2>4. What the atlas shows by default</h2>
+<h2>5. What the atlas shows by default</h2>
 <ul>
 <li>The <b>Human focus</b> view shows the 11,007 studies of AI's effect on people. Of these, 4,107 are reviews, commentary or technical papers; they are <b>counted separately and left out by default</b>, so the default is 6,900 studies. You can include them with one click.</li>
 <li>The <b>Topic &amp; technology</b> view shows all 57,741 works, including the many that are about building or using AI rather than its effects.</li>
 <li>731 of the effect studies are not in English. They form their own group, sorted by topic, kept apart from the central map and not linked to the others.</li>
 </ul>
 
-<h2>5. How the groups are made</h2>
+<h2>6. How the groups are made</h2>
 <h3>Human focus view</h3>
 <p>The short phrase describing each study's human focus was turned into a numerical embedding (using the all-MiniLM-L6-v2 model), and the phrases were clustered with hierarchical (Ward) clustering. Cutting the resulting tree at fixed similarity levels gives <b>sub-areas</b> (110 of them) and <b>groups</b> (20). A group that grew too large was split by sub-area, with each part joining the nearest group when it was close enough. Groups are then gathered into <b>7 themes</b> by cutting a tree of the groups.</p>
 <p>Because the number of groups comes from cut heights rather than a target, groups differ widely in size. There is no natural break in the data; another cut would give a different, equally defensible map.</p>
@@ -114,7 +125,7 @@ code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-rad
 <h3>Topic &amp; technology view</h3>
 <p>Each work's title and abstract were embedded and clustered (UMAP and HDBSCAN, repeated within clusters), then the resulting top-level topic clusters were gathered into 18 groups and <b>10 themes</b> by cutting a tree of their centres, the same way. These clusters group works by subject and technology, not by what they say about people.</p>
 
-<h2>6. How to read the map</h2>
+<h2>7. How to read the map</h2>
 <ul>
 <li>Each <b>dot is a bundle</b> of studies with the same direction of effect. The caption says how many studies a dot stands for; at the lowest level each dot is one study.</li>
 <li>A <b>line</b> joins two groups when studies in one also bear on the other, as coded by the model. A thicker line means more such studies.</li>
@@ -122,7 +133,7 @@ code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-rad
 <li>Counts update with the filters, the search and the year range.</li>
 </ul>
 
-<h2>7. Venue quality tiers</h2>
+<h2>8. Venue quality tiers</h2>
 <p>The Venue quality filter grades the journal or conference a work appeared in as <b>A+, A, B, C or everything else</b>. The grade describes the venue, not the study: a good study can appear in a modest venue and the reverse. It uses three published rankings:</p>
 <ul>
 <li><b>CCF</b>: China Computer Federation, <i>Recommended International Academic Conferences and Journals</i>, the human-computer interaction and pervasive computing, artificial intelligence, and cross-disciplinary/comprehensive/emerging lists (classes A, B, C). <a href="https://www.ccf.org.cn/Academic_Evaluation/HCIAndPC/">ccf.org.cn/Academic_Evaluation</a>, retrieved 27 October 2026.</li>
@@ -145,27 +156,28 @@ code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-rad
 </table>
 <p><b>Read the grades with care.</b> About 60% of works fall under "everything else", because this includes preprint servers (arXiv, SSRN, Zenodo), books and book chapters, theses, works with no listed venue, and journals or conferences the three lists do not cover, including many newer ones. CCF and CORE rank computing venues only, so non-computing conferences are unlisted. Short-paper venues such as extended abstracts, companions and late-breaking work are not graded, even when the main conference is. Conference and journal grades come from different scales and are not strictly comparable. A work's grade is for the venue it appears in now, so a preprint later published in a top venue may show as a preprint.</p>
 
-<h2>8. Known limits</h2>
+<h2>9. Known limits</h2>
 <ul>
 <li><b>Nothing is verified.</b> Expect errors in direction, study type and grouping. The model reads abstracts only, not full texts.</li>
 <li><b>"Transforms" is probably under-counted.</b> The model used it for only 40 studies, while hand coding used it more often.</li>
 <li><b>Abstract-only and title-only coding.</b> Where an abstract is missing (6,698 works) the coding rests on the title. Only a small share of missing abstracts could be filled in from other sources.</li>
-<li><b>One search, in English, with a cap.</b> Coverage depends on the search terms above, on the top-400 limit and on OpenAlex (see section 2), and favours English-language, recent work.</li>
+<li><b>One search, in English, with a cap.</b> Coverage depends on the search terms above, on the top-400 limit and on OpenAlex (see section 3), and favours English-language, recent work.</li>
 <li><b>Groups are a choice.</b> They are one reasonable way to organise the field, shaped by the cut heights and by hand edits. A study can bear on more than one area but sits in one.</li>
 <li><b>Findings are paraphrased.</b> The one-sentence finding is the model's own wording of what the abstract says, and can be wrong or incomplete.</li>
 </ul>
 
-<h2>9. Data and privacy</h2>
+<h2>10. Data and privacy</h2>
 <p>The atlas shows each study's title, authors, year, venue and DOI from OpenAlex, plus the model-written fields above. Abstracts are not republished. The download buttons export the same fields for whatever slice you are viewing, flagged as AI-coded.</p>
+<p>This site records anonymous, aggregate page and search analytics &mdash; which groups, filters, search terms and filter combinations are used, and visitors' country (not IP address or any other identifying detail) &mdash; to learn what people are looking for. No account, cookie-based profile or cross-site tracking is used.</p>
 
-<h2>10. Sources and credits</h2>
+<h2>11. Sources and credits</h2>
 <ul>
 <li><b>OpenAlex</b> (<a href="https://openalex.org">openalex.org</a>) supplied the records: titles, authors, venues, years, DOIs and most abstracts. Its data is released under CC0. Please cite it as: Priem, J., Piwowar, H. &amp; Orr, R. (2022). <i>OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts.</i> arXiv:2205.01833.</li>
 <li><b>Crossref</b> (<a href="https://www.crossref.org">crossref.org</a>) supplied a small number of abstracts that OpenAlex lacked.</li>
 <li><b>Claude</b> (Anthropic) read each work and drafted most group names; the all-MiniLM-L6-v2 model (Sentence-Transformers) produced the text embeddings used for grouping.</li>
 </ul>
 
-<h2>11. Corrections and contact</h2>
+<h2>12. Corrections and contact</h2>
 <p>If you find a study that is mislabelled, miscategorised or missing, or you want to ask about the method, please write to <a href="mailto:sns46@cam.ac.uk">sns46@cam.ac.uk</a>. Corrections are especially useful because the labels have not yet been checked by people.</p>
 
 <p class="foot">Atlas of Humans × AI · prototype · built 2026-10-26 · AI-coded, not yet verified by people.</p>
