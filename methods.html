@@ -56,7 +56,7 @@ code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-rad
 </ul>
 <p>The <b>human-side terms</b> were: attention, memory, critical thinking, learning, creativity, skill, expertise, trust, empathy, loneliness, wellbeing, autonomy and deskilling.</p>
 <p>Each search was <b>one AI term AND one human-side term</b>, both as exact phrases, for example <code>"chatbot" AND "loneliness"</code>. The 19 AI terms and 13 human-side terms give 247 searches in all, and a work is in the atlas only if one of them returned it. Each search kept up to 400 results (see section 3). Duplicates were removed, matching on DOI first.</p>
-<p>That gives <b>57,741 works</b>: 47,209 peer-reviewed and 10,532 preprints. An era is set by the <b>publication year</b>, not by the technology a paper discusses.</p>
+<p>That gives <b>1,204,302 works</b>: 968,386 peer-reviewed and 235,916 preprints. An era is set by the <b>publication year</b>, not by the technology a paper discusses.</p>
 <p>This is a broad net, not a complete census. Studies that use different words, work in other fields, or are not in OpenAlex will be missing, and the search terms are in English. Section 2 describes a later, separate widening pass; section 3 says what the original search's cap does to the map.</p>
 
 <h2>2. Widening the search for general AI literature</h2>
@@ -67,7 +67,12 @@ code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-rad
 <tr><th>AI term</th><th>Searched in full</th><th>Searched as a pairing</th></tr>
 <tr><td>expert system</td><td class="n"><b class="used">81,363</b></td><td class="n">&ndash;</td></tr><tr><td>decision support system</td><td class="n"><b class="used">113,193</b></td><td class="n">&ndash;</td></tr><tr><td>decision aid</td><td class="n"><b class="used">13,592</b></td><td class="n">&ndash;</td></tr><tr><td>intelligent tutoring system</td><td class="n"><b class="used">12,829</b></td><td class="n">&ndash;</td></tr><tr><td>computer-assisted instruction</td><td class="n"><b class="used">7,992</b></td><td class="n">&ndash;</td></tr><tr><td>automation bias</td><td class="n"><b class="used">2,151</b></td><td class="n">&ndash;</td></tr><tr><td>automation complacency</td><td class="n"><b class="used">154</b></td><td class="n">&ndash;</td></tr><tr><td>algorithmic recommendation</td><td class="n"><b class="used">2,546</b></td><td class="n">&ndash;</td></tr><tr><td>recommender system</td><td class="n"><b class="used">46,960</b></td><td class="n">&ndash;</td></tr><tr><td>smart assistant</td><td class="n"><b class="used">713</b></td><td class="n">&ndash;</td></tr><tr><td>social robot</td><td class="n"><b class="used">11,724</b></td><td class="n">&ndash;</td></tr><tr><td>affective computing</td><td class="n"><b class="used">8,603</b></td><td class="n">&ndash;</td></tr><tr><td>generative AI</td><td class="n"><b class="used">88,682</b></td><td class="n">&ndash;</td></tr><tr><td>large language model</td><td class="n"><b class="used">249,783</b></td><td class="n">&ndash;</td></tr><tr><td>ChatGPT</td><td class="n"><b class="used">84,820</b></td><td class="n">&ndash;</td></tr><tr><td>chatbot</td><td class="n"><b class="used">66,808</b></td><td class="n">&ndash;</td></tr><tr><td>AI companion</td><td class="n"><b class="used">1,857</b></td><td class="n">&ndash;</td></tr><tr><td>copilot</td><td class="n"><b class="used">9,383</b></td><td class="n">&ndash;</td></tr><tr><td>artificial intelligence</td><td class="n"><b class="used">1,056,829</b></td><td class="n">&ndash;</td></tr><tr><td>AI tools</td><td class="n"><b class="used">57,193</b></td><td class="n">&ndash;</td></tr><tr><td>AI assistant</td><td class="n"><b class="used">5,747</b></td><td class="n">&ndash;</td></tr><tr><td>AI-assisted</td><td class="n"><b class="used">57,826</b></td><td class="n">&ndash;</td></tr><tr><td>LLM</td><td class="n"><b class="used">253,561</b></td><td class="n">&ndash;</td></tr><tr><td>GPT</td><td class="n"><b class="used">79,528</b></td><td class="n">&ndash;</td></tr><tr><td>automation</td><td class="n"><b class="used">472,488</b></td><td class="n">&ndash;</td></tr><tr><td>robot</td><td class="n">1,073,385</td><td class="n"><b class="used">424,012</b></td></tr><tr><td>algorithmic</td><td class="n">7,424,493</td><td class="n"><b class="used">2,003,161</b></td></tr><tr><td>voice assistant</td><td class="n"><b class="used">5,608</b></td><td class="n">&ndash;</td></tr><tr><td>intelligent system</td><td class="n"><b class="used">59,486</b></td><td class="n">&ndash;</td></tr>
 </table>
-<p>This pass is still being fetched (OpenAlex's free allowance is small and the pass stays within it, so it runs over days unattended) and, once complete, still needs coding and merging before it changes any count elsewhere on this page.</p>
+<p>This pass finished fetching on 2026-12-14: 5,720,513 new unique works staged, after removing duplicates of works already in the index. Coding all of them would have meant coding mostly robotics, benchmarks and other AI work with no human angle. Instead, as with the capacity slice in section 2b, the same embedding-based relevance classifier first scored each staged work's likelihood of being an effect-on-people study; only the 1,146,578 works scoring at least 0.05 (chosen to catch about 96% of the true effect-on-people studies in a held-out check of the main index, versus about 89% at a stricter 0.1 cutoff) went on for full coding, and 1,146,561 of them were coded successfully. Those were merged into the main index (now 1,204,302 works); the remaining staged works, scoring below 0.05, are not coded and do not yet appear anywhere in the atlas.</p>
+
+<h2>2b. Widening further: specific human capacities, and removing the per-search caps</h2>
+<p>A second widening pass searches a taxonomy of 62 specific human capacities across 9 domains &mdash; attention, memory, decision-making, privacy, productivity, and so on &mdash; each paired with the same AI terms, to catch studies about a particular capacity that the thirteen human-side words in section 1 do not name. Checking this pass against the one in section 2 found heavy overlap: most of a capacity search's matches were already being fetched by the on-its-own AI-term pass above, just not yet labelled with which capacity they concern. The only part of this search that finds anything genuinely new is the same split that made "algorithmic" and "robot" need pairing in section 2: works naming one of those two terms and a capacity word, but no generic human word (person, student, user, patient, and so on) anywhere in the title or abstract. So this pass, as actually run, fetches exactly that leftover slice, exhaustively and without a cap: 1,110 searches, 3,145,665 works in total (compare 9,188,874, the size of the naive search before this fix &mdash; most of that was already-duplicate material).</p>
+<p>Spot-checking a sample of this slice found it is mostly not about people: titles like "Attention control for robot vision" and "Neural executive attentional control in robots" use the capacity word as engineering jargon, not as a description of a human capacity. Real hits do turn up &mdash; for example a study of attention span in students that never uses an exact word like "student" in its title &mdash; which is why this slice is fetched in full rather than dropped; a keyword filter sharp enough to remove the jargon would also drop those. Rather than paying an AI model to code every one of these works, which would mostly mean coding robotics and machine-learning papers, a cheap triage step (the same embedding-based relevance classifier used to prioritise the pass in section 2 for coding) screens this slice first, and only the works it scores as plausibly about a human capacity are sent on for full coding.</p>
+<p>The same widening pass also removes the 400-result cap (section 3) from the original searches in section 1 and from the new human-side-term searches added alongside this pass, fetching every match OpenAlex returns rather than a sample, consistent with the aim of this widening: go wide, and do not quietly drop studies to save time or money.</p>
 
 <h2>3. What the search may have missed, and how it may bias the groups</h2>
 <p>The groups on the atlas are shaped by the words I searched for. Three things matter.</p>
@@ -80,13 +85,13 @@ code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-rad
 <p><b>What this means.</b> Read group sizes as a picture of what this search found, not as the share of research on each topic. The groups, and the studies in them, are real, but there are certainly relevant studies that are not in the atlas. I plan to widen the search (more human-side words, searches split by year to get past the 400 limit, studies cited by recent reviews, and the main human-computer interaction conferences) and to measure how many known relevant papers it finds.</p>
 
 <h2>4. How each work was coded</h2>
-<p>Each of the 57,741 works was read by <b>Claude Haiku 5.5</b>, an AI model, which filled in a fixed set of fields from the title and abstract. For 51,043 works the abstract was available; for 6,698 only the title was, and those codings carry lower confidence. The model was told to write "not stated" rather than guess.</p>
+<p>Each of the 1,204,302 works was read by <b>Claude Haiku 5.5</b>, an AI model, which filled in a fixed set of fields from the title and abstract. For 980,653 works the abstract was available; for 223,649 only the title was, and those codings carry lower confidence. The model was told to write "not stated" rather than guess.</p>
 <p>The fields include: what the work is about (<i>topic of the work</i>), the human capacity or outcome it concerns (<i>human focus</i>, for example "critical thinking" or "loneliness"), who was studied, the setting, the kind of AI, the study design, one sentence on what was found, and a confidence score.</p>
 
 <h3>Topic of the work</h3>
 <table>
 <tr><th>Label</th><th>Meaning</th></tr>
-<tr><td>Effect of AI on people</td><td>AI is the exposure and a human capacity or outcome is studied. <b>These are the 11,007 studies the human-focus view shows.</b></td></tr>
+<tr><td>Effect of AI on people</td><td>AI is the exposure and a human capacity or outcome is studied. <b>These are the 138,129 studies the human-focus view shows.</b></td></tr>
 <tr><td>How people use AI</td><td>Use, adoption and attitudes.</td></tr>
 <tr><td>AI built for people</td><td>A system designed to help people.</td></tr>
 <tr><td>AI systems themselves</td><td>No human side; the work builds or benchmarks a system.</td></tr>
@@ -97,33 +102,33 @@ code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-rad
 <p>For studies of AI's effect on people, the model recorded the direction from what the abstract reports, not from what it expected:</p>
 <table>
 <tr><th>Label</th><th>Meaning</th><th>Studies</th></tr>
-<tr><td>Enhances</td><td>The human capacity or outcome improves.</td><td class="n">3,615</td></tr>
-<tr><td>Mixed</td><td>Both, or it depends on conditions.</td><td class="n">2,516</td></tr>
-<tr><td>Diminishes</td><td>The capacity or outcome declines.</td><td class="n">2,120</td></tr>
-<tr><td>Transforms</td><td>Changes in kind, not just in degree.</td><td class="n">40</td></tr>
-<tr><td>No effect</td><td>No detectable effect.</td><td class="n">210</td></tr>
-<tr><td>Not stated</td><td>The available text does not say.</td><td class="n">2,447</td></tr>
+<tr><td>Enhances</td><td>The human capacity or outcome improves.</td><td class="n">46,837</td></tr>
+<tr><td>Mixed</td><td>Both, or it depends on conditions.</td><td class="n">25,564</td></tr>
+<tr><td>Diminishes</td><td>The capacity or outcome declines.</td><td class="n">24,689</td></tr>
+<tr><td>Transforms</td><td>Changes in kind, not just in degree.</td><td class="n">1,031</td></tr>
+<tr><td>No effect</td><td>No detectable effect.</td><td class="n">2,220</td></tr>
+<tr><td>Not stated</td><td>The available text does not say.</td><td class="n">36,530</td></tr>
 </table>
 <p>Works that are not studies of AI's effect on people show a grey "no effect studied" instead.</p>
 
 <h3>What was checked by a person</h3>
 <p>To design the scheme, 1,000 works were coded by hand in a working session, with direction and study design recorded for 380 of them. That sample guided the definitions. It is <b>not</b> a check of the model's coding of the full set. A reviewed sample, so that an accuracy figure can be quoted, is planned.</p>
-<p>Studies are flagged <b>"needs checking"</b> when the model's confidence is below 0.6, only the title was available, or the direction is not stated: 3,051 of the 11,007 effect studies.</p>
+<p>Studies are flagged <b>"needs checking"</b> when the model's confidence is below 0.6, only the title was available, or the direction is not stated: 46,149 of the 138,129 effect studies.</p>
 
 <h2>5. What the atlas shows by default</h2>
 <ul>
-<li>The <b>Human focus</b> view shows the 11,007 studies of AI's effect on people. Of these, 4,107 are reviews, commentary or technical papers; they are <b>counted separately and left out by default</b>, so the default is 6,900 studies. You can include them with one click.</li>
-<li>The <b>Topic &amp; technology</b> view shows all 57,741 works, including the many that are about building or using AI rather than its effects.</li>
-<li>731 of the effect studies are not in English. They form their own group, sorted by topic, kept apart from the central map and not linked to the others.</li>
+<li>The <b>Human focus</b> view shows the 138,129 studies of AI's effect on people. Of these, 39,508 are reviews, commentary or technical papers; they are <b>counted separately and left out by default</b>, so the default is 98,621 studies. You can include them with one click.</li>
+<li>The <b>Topic &amp; technology</b> view shows all 1,204,302 works, including the many that are about building or using AI rather than its effects.</li>
+<li>12,764 of the effect studies are not in English. They form their own group, sorted by topic, kept apart from the central map and not linked to the others.</li>
 </ul>
 
 <h2>6. How the groups are made</h2>
 <h3>Human focus view</h3>
-<p>The short phrase describing each study's human focus was turned into a numerical embedding (using the all-MiniLM-L6-v2 model), and the phrases were clustered with hierarchical (Ward) clustering. Cutting the resulting tree at fixed similarity levels gives <b>sub-areas</b> (110 of them) and <b>groups</b> (20). A group that grew too large was split by sub-area, with each part joining the nearest group when it was close enough. Groups are then gathered into <b>7 themes</b> by cutting a tree of the groups.</p>
+<p>The short phrase describing each study's human focus was turned into a numerical embedding (using the all-MiniLM-L6-v2 model), and the phrases were clustered with hierarchical (Ward) clustering. Cutting the resulting tree at fixed similarity levels gives <b>sub-areas</b> (166 of them) and <b>groups</b> (22). A group that grew too large was split by sub-area, with each part joining the nearest group when it was close enough. Groups are then gathered into <b>8 themes</b> by cutting a tree of the groups.</p>
 <p>Because the number of groups comes from cut heights rather than a target, groups differ widely in size. There is no natural break in the data; another cut would give a different, equally defensible map.</p>
 <p><b>Human edits.</b> After the automatic step the project lead regrouped some themes by hand: for example, "Work &amp; Professional Judgement" combines work, clinical reasoning, law, tax and finance, and a few sub-areas were moved to groups where they fit better. Group and theme names were drafted by Claude, and some were written by hand.</p>
 <h3>Topic &amp; technology view</h3>
-<p>Each work's title and abstract were embedded and clustered (UMAP and HDBSCAN, repeated within clusters), then the resulting top-level topic clusters were gathered into 18 groups and <b>10 themes</b> by cutting a tree of their centres, the same way. These clusters group works by subject and technology, not by what they say about people.</p>
+<p>Each work's title and abstract were embedded and clustered (UMAP and HDBSCAN, repeated within clusters), then the resulting top-level topic clusters were gathered into 12 groups and <b>7 themes</b> by cutting a tree of their centres, the same way. These clusters group works by subject and technology, not by what they say about people.</p>
 
 <h2>7. How to read the map</h2>
 <ul>
@@ -152,15 +157,15 @@ code{font:500 13px var(--mono);background:var(--soft);padding:1px 5px;border-rad
 <p>The SJR percentile is computed here, from SJR within each of SCImago's broad subject areas (best across the areas a journal belongs to). It approximates but does not reproduce SCImago's own quartiles, which use narrower categories. Two conference names were matched by hand because CORE lists them under older names: the AAAI Conference on Artificial Intelligence and NeurIPS (both A* in CORE). Names were matched to the lists automatically and then audited by hand for false matches.</p>
 <table>
 <tr><th>Grade</th><th>Studies in the Human focus view</th><th>All works</th></tr>
-<tr><td>A+</td><td class="n">1,315</td><td class="n">5,923</td></tr><tr><td>A</td><td class="n">1,429</td><td class="n">9,526</td></tr><tr><td>B</td><td class="n">902</td><td class="n">5,069</td></tr><tr><td>C</td><td class="n">399</td><td class="n">2,538</td></tr><tr><td>Everything else</td><td class="n">6,962</td><td class="n">34,685</td></tr>
+<tr><td>A+</td><td class="n">12,156</td><td class="n">86,322</td></tr><tr><td>A</td><td class="n">15,929</td><td class="n">158,398</td></tr><tr><td>B</td><td class="n">9,732</td><td class="n">101,797</td></tr><tr><td>C</td><td class="n">5,104</td><td class="n">67,874</td></tr><tr><td>Everything else</td><td class="n">95,208</td><td class="n">789,911</td></tr>
 </table>
-<p><b>Read the grades with care.</b> About 60% of works fall under "everything else", because this includes preprint servers (arXiv, SSRN, Zenodo), books and book chapters, theses, works with no listed venue, and journals or conferences the three lists do not cover, including many newer ones. CCF and CORE rank computing venues only, so non-computing conferences are unlisted. Short-paper venues such as extended abstracts, companions and late-breaking work are not graded, even when the main conference is. Conference and journal grades come from different scales and are not strictly comparable. A work's grade is for the venue it appears in now, so a preprint later published in a top venue may show as a preprint.</p>
+<p><b>Read the grades with care.</b> About 66% of works fall under "everything else", because this includes preprint servers (arXiv, SSRN, Zenodo), books and book chapters, theses, works with no listed venue, and journals or conferences the three lists do not cover, including many newer ones. CCF and CORE rank computing venues only, so non-computing conferences are unlisted. Short-paper venues such as extended abstracts, companions and late-breaking work are not graded, even when the main conference is. Conference and journal grades come from different scales and are not strictly comparable. A work's grade is for the venue it appears in now, so a preprint later published in a top venue may show as a preprint.</p>
 
 <h2>9. Known limits</h2>
 <ul>
 <li><b>Nothing is verified.</b> Expect errors in direction, study type and grouping. The model reads abstracts only, not full texts.</li>
-<li><b>"Transforms" is probably under-counted.</b> The model used it for only 40 studies, while hand coding used it more often.</li>
-<li><b>Abstract-only and title-only coding.</b> Where an abstract is missing (6,698 works) the coding rests on the title. Only a small share of missing abstracts could be filled in from other sources.</li>
+<li><b>"Transforms" is probably under-counted.</b> The model used it for only 1,031 studies, while hand coding used it more often.</li>
+<li><b>Abstract-only and title-only coding.</b> Where an abstract is missing (223,649 works) the coding rests on the title. Only a small share of missing abstracts could be filled in from other sources.</li>
 <li><b>One search, in English, with a cap.</b> Coverage depends on the search terms above, on the top-400 limit and on OpenAlex (see section 3), and favours English-language, recent work.</li>
 <li><b>Groups are a choice.</b> They are one reasonable way to organise the field, shaped by the cut heights and by hand edits. A study can bear on more than one area but sits in one.</li>
 <li><b>Findings are paraphrased.</b> The one-sentence finding is the model's own wording of what the abstract says, and can be wrong or incomplete.</li>
