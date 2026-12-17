@@ -583,7 +583,7 @@ function statsBlock(arr,scopeLen,color,scope){
   const sep=scope.filter(s=>s.inv==='effect_on_people'&&SEPARATE.includes(s.de)&&passes(s,'design')).length,incl=SEPARATE.every(v=>F.design.has(v));
   if(sep)note=incl?`<p class="note">${sep.toLocaleString('en-GB')} review${sep===1?'':'s'}, commentary and technical paper${sep===1?' is':'s are'} included. <button data-act="noreviews">Exclude</button></p>`:`<p class="note">${sep.toLocaleString('en-GB')} review${sep===1?'':'s'}, commentary and technical paper${sep===1?'':'s'} counted separately. <button data-act="reviews">Include</button></p>`;
   return `<section class="stats" style="--hc:${color}" aria-label="Summary">
-    <div class="total"><span class="big">${n.toLocaleString('en-GB')}</span><span>${n===1?'study':'studies'}</span><span class="of">of ${scopeLen.toLocaleString('en-GB')} in scope</span></div>
+    <div class="total"><span class="big">${n.toLocaleString('en-GB')}</span><span>${VIEW==='v1'?(n===1?'work':'works'):(n===1?'study':'studies')}</span><span class="of">of ${scopeLen.toLocaleString('en-GB')} in scope</span></div>
     <div class="chips">${chips}</div>
     <div class="stackbar" role="img" aria-label="${DIRS.map(d=>d.label+' '+c[d.id]).join(', ')}">${bar}</div>
     <div class="hist" aria-label="Studies per year"><div class="bars">${bars}</div><div class="ax"><span>${lo<1990?lo+'s':lo}</span><span>click a bar to see those studies</span><span>${Y1}</span></div></div>
@@ -662,6 +662,16 @@ function render(){
   const cap=byCapId(S.cap),sub=cap&&cap.subs.find(s=>s.id===S.sub);
   const scope=scopeOf();
   const arr=visible(scope);
+  // "of N in scope" must stay honest about groups whose own data hasn't been fetched yet (lazy per-hub
+  // loading - see ensureV1Hub/ensureV2Hub): scope.length only counts whatever is already loaded, which at
+  // root level in the v1 (topic & technology) view, before any hub is opened, is just the ~138k effect
+  // studies that ship in atlas_data.js - a confusing ~2% of the true ~5.78M-work scope, not the whole
+  // dataset it looks like. Falls back to each unopened hub's static n (same source as the legend counts
+  // below and the top badge), same pattern throughout this file.
+  const hubLoaded=ci=>VIEW==='v2'?loadedV2Hubs.has(ci):loadedV1Hubs.has(ci);
+  const scopeTotal=sub?(hubLoaded(cap.i)?scope.length:sub.n):cap?(hubLoaded(cap.i)?scope.length:cap.n)
+    :S.theme!==null?CAPS.filter(c=>c.theme===S.theme).reduce((a,c)=>a+(hubLoaded(c.i)?(BYCAP[c.id]||[]).length:c.n),0)
+    :(VIEW==='v1'?ALL.length+A.n_rest:STUDIES.length);
   const color=cap?`var(--c-${cap.id})`:S.theme!==null?`var(--t-${S.theme})`:'var(--ink)';
   const rootName='All themes';
   const th=cap&&!cap.ne?THEMES[cap.theme]:null,multi=!!th&&CAPS.filter(x=>x.theme===cap.theme).length>1;
@@ -680,7 +690,7 @@ function render(){
   else if(!sub)line=(cap.desc?cap.desc+' ':'')+`${cap.subs.length} sub-area${cap.subs.length===1?'':'s'}. Tap one to read the studies.`;
   else line='Grouped by effect, newest first.';
   $('#head').innerHTML=`<h2 class="title" style="--c:${color}">${cap?'<i></i>':''}${esc(title)}</h2><p class="sub">${esc(line)}</p>${S.qt.length?`<p class="sub">Searching for “${esc(S.q)}”: ${arr.length.toLocaleString('en-GB')} match${arr.length===1?'':'es'}.</p>`:''}${F.from!==Y0||F.to!==Y1?`<p class="sub">Published ${F.from===F.to?F.from:F.from+'–'+F.to}: ${arr.length.toLocaleString('en-GB')} ${arr.length===1?'match':'matches'}. <button class="dl" data-act="allyears">Show all years</button></p>`:''}${arr.length?`<button class="dl" data-act="csv">Download these ${arr.length.toLocaleString('en-GB')} ${VIEW==='v1'?'works':'studies'} as CSV</button>`:''}`;
-  $('#stats').innerHTML=statsBlock(arr,scope.length,color,scope);
+  $('#stats').innerHTML=statsBlock(arr,scopeTotal,color,scope);
   const key=VIEW+'|'+S.cap+'/'+S.sub;
   G=buildGraph(cap,sub);G.t0=(key===viewKey&&window.__t0)?window.__t0:performance.now();
   if(key!==viewKey){window.__t0=G.t0;viewKey=key}
@@ -691,7 +701,6 @@ function render(){
   const dl=$('#dlg');dl.hidden=!(S.colour==='dir'||sub);
   dl.innerHTML=DIRS.map(d=>`<span><i class="${d.id==='unk'?'unk':''}" style="background:var(--d-${d.id})"></i>${d.label}</span>`).join('');
   let lg;
-  const hubLoaded=ci=>VIEW==='v2'?loadedV2Hubs.has(ci):loadedV1Hubs.has(ci);
   if(!cap&&S.theme===null)lg=rootNodes().map(n=>({go:n.go,col:n.key,name:n.name,n:n.capIds.reduce((a,id)=>{const c=byCapId(id);return a+(hubLoaded(c.i)?visible(BYCAP[id]||[]).length:c.n)},0),base:n.capIds.reduce((a,id)=>{const c=byCapId(id);return a+(hubLoaded(c.i)?(BYCAP[id]||[]).length:c.n)},0),on:false}));
   else if(!cap)lg=CAPS.filter(c=>c.theme===S.theme).map(c=>({go:'cap:'+c.id,col:c.id,name:c.name,n:hubLoaded(c.i)?visible(BYCAP[c.id]||[]).length:c.n,base:hubLoaded(c.i)?(BYCAP[c.id]||[]).length:c.n,on:false}));
   else lg=cap.subs.map(s=>({go:`sub:${cap.id}:${s.id}`,col:cap.id,name:s.name,n:hubLoaded(cap.i)?visible(BYSUB[cap.id+'/'+s.id]||[]).length:s.n,base:hubLoaded(cap.i)?(BYSUB[cap.id+'/'+s.id]||[]).length:s.n,on:!!sub&&sub.id===s.id}));
