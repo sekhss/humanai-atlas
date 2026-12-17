@@ -812,8 +812,8 @@ if(!rotating){$('#rot').textContent='Rotate';$('#rot').setAttribute('aria-presse
 const HP=new URLSearchParams(location.hash.slice(1));REVIEW=HP.get('review')==='1';
 const boot=()=>{setView(HP.get('v')==='v1'?'v1':'v2');applyHash(HP)};
 addEventListener('hashchange',()=>{if(location.hash.slice(1)===hashState())return;const np=new URLSearchParams(location.hash.slice(1));REVIEW=np.get('review')==='1';const v=np.get('v')==='v1'?'v1':'v2';
-  const go=()=>{setView(v);applyHash(np)};if(v==='v1')ensureRest().then(go);else go()});
-if(HP.get('v')==='v1')ensureRest().then(boot).catch(()=>{setView('v2')});else boot();
+  setView(v);applyHash(np)});
+boot();
 sizeCanvas();
 requestAnimationFrame(frame);
 })();
