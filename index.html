@@ -274,9 +274,13 @@ function ensureV2Hub(ci){
 function ensureV1Hub(c1i){
   if(loadedV1Hubs.has(c1i))return Promise.resolve();
   const k='v1:'+c1i;if(hubLoading[k])return hubLoading[k];
-  hubLoading[k]=fetch('data/v1h'+c1i+'.json').then(r=>r.json()).then(R=>{
-    R.studies.forEach(a=>REST.push({num:a[0],id:'AHA-'+String(a[0]).padStart(5,'0'),t:a[1],y:a[2],d:a[3],v:'',a:'',inv:A.inv[a[4]],dir:DC.dir[a[5]],de:DC.design[a[6]],ai:DC.ai[a[7]],cf:a[8],
-      hf:'',fi:'',lang:DC.lang[a[10]],st:DC.status[a[11]],vt:VTK[a[12]],pop:'',set:'',al:'',c2:-1,s2:-1,a2:-1,c1:c1i,s1:a[9],flag:0,q:a[1].toLowerCase()}));
+  // Hubs big enough to serialize past GitHub's 100MB file limit are split at build time (scripts/build_atlas_full.py)
+  // into v1h{c1i}.json, v1h{c1i}.p2.json, ... - v1_parts says how many files this hub has (absent/1 = not split).
+  const nParts=(A.v1_parts&&A.v1_parts[c1i])||1;
+  const names=[];for(let p=0;p<nParts;p++)names.push(p===0?'data/v1h'+c1i+'.json':'data/v1h'+c1i+'.p'+(p+1)+'.json');
+  hubLoading[k]=Promise.all(names.map(n=>fetch(n).then(r=>r.json()))).then(parts=>{
+    parts.forEach(R=>R.studies.forEach(a=>REST.push({num:a[0],id:'AHA-'+String(a[0]).padStart(5,'0'),t:a[1],y:a[2],d:a[3],v:'',a:'',inv:A.inv[a[4]],dir:DC.dir[a[5]],de:DC.design[a[6]],ai:DC.ai[a[7]],cf:a[8],
+      hf:'',fi:'',lang:DC.lang[a[10]],st:DC.status[a[11]],vt:VTK[a[12]],pop:'',set:'',al:'',c2:-1,s2:-1,a2:-1,c1:c1i,s1:a[9],flag:0,q:a[1].toLowerCase()})));
     loadedV1Hubs.add(c1i);delete hubLoading[k]});
   return hubLoading[k];
 }
